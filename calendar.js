@@ -1,6 +1,21 @@
 'use strict';
 // Add confirmed meeting details under the month the SIG meeting is for.
 const MEETING_DETAILS = {
+  '2026-12': {
+    date: '2026-12-30',
+    time: '14:10～16:30（北京时间 UTC+08:00）',
+    title: 'openJiuwen Agent Solution 十二月 SIG 会议',
+    status: '待开始',
+    platform: 'welink线上',
+    meetingId: '96779090（welink客户端接入需输会议密码：504935）',
+    link: 'https://app.huawei.com/wmeeting/join/96779090/K6EK8natX6mJVgQd5Dz2cB7mEkp8NjfV9',
+    agenda: [
+      '议题一：Agent Solution 仓 1230 版本发布宣讲（付英杰） --- 20min（14:10～14:30）',
+      '议题二：Physical AI 相关的智能体操控实验室设备实践分享（李小波，中科大） --- 40min（14:30～15:10）',
+      '议题三：开放讨论 --- 10min（15:10～15:20）',
+      '时间提醒：当前议程共70分钟，排至15:20；15:20～16:30的70分钟安排待公布。'
+    ]
+  },
   '2026-11': {
     date: '2026-12-02',
     time: '下午',
