@@ -13,7 +13,11 @@ const MEETING_DETAILS = {
       '议题一：Agent Solution 仓 1230 版本发布宣讲（付英杰） --- 20min（14:10～14:30）',
       '议题二：Physical AI 相关的智能体操控实验室设备实践分享（李小波，中科大） --- 40min（14:30～15:10）',
       '议题三：开放讨论 --- 10min（15:10～15:20）'
-    ]
+    ],
+    topicCall: {
+      title: '【议题征集】openJiuwen Agent Solution 十二月 SIG 会议',
+      link: 'https://atomgit.com/org/openJiuwen/discussions/977'
+    }
   },
   '2026-11': {
     date: '2026-12-02',
@@ -110,7 +114,20 @@ function renderCalendar(){
   $('#calendar-grid').innerHTML=html;
 }
 function details(event){
-  const rows=[['名称',escapeHTML(event.title)],['状态',event.status],['平台',escapeHTML(event.platform||'待公布')],['会议ID',escapeHTML(event.meetingId||'待公布')],['参会链接',event.link?`<a class="calendarEventDetailLink_FeL5" href="${escapeHTML(event.link)}" target="_blank" rel="noopener noreferrer">${escapeHTML(event.link)}</a>`:'待公布'],['议题信息',event.agenda?event.agenda.map(t=>`<span class="sig-agenda">${escapeHTML(t)}</span>`).join(''):'待公布']];
+  const agenda = event.agenda
+    ? event.agenda.map(t=>`<span class="sig-agenda">${escapeHTML(t)}</span>`).join('')
+    : '待公布';
+  const topicCall = event.topicCall
+    ? `<span class="sig-agenda"><a class="calendarEventDetailLink_FeL5" href="${escapeHTML(event.topicCall.link)}" target="_blank" rel="noopener noreferrer">${escapeHTML(event.topicCall.title)}</a></span>`
+    : '';
+  const rows=[
+    ['名称',escapeHTML(event.title)],
+    ['状态',event.status],
+    ['平台',escapeHTML(event.platform||'待公布')],
+    ['会议ID',escapeHTML(event.meetingId||'待公布')],
+    ['参会链接',event.link?`<a class="calendarEventDetailLink_FeL5" href="${escapeHTML(event.link)}" target="_blank" rel="noopener noreferrer">${escapeHTML(event.link)}</a>`:'待公布'],
+    ['议题信息',agenda+topicCall]
+  ];
   return rows.map(([label,value])=>`<div class="calendarEventDetailRow_NKTC"><dt class="calendarEventDetailLabel_FbsE">${label}：</dt><dd class="calendarEventDetailValue_ILW2">${value}</dd></div>`).join('');
 }
 function closeDetails(){expanded=null;renderEvents();}
