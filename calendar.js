@@ -2,10 +2,10 @@
 // Add confirmed meeting details under the month the SIG meeting is for.
 const MEETING_DETAILS = {
   '2026-12': {
-    date: '2026-12-30',
+    date: '2026-12-19',
     time: '14:10～16:30（北京时间 UTC+08:00）',
     title: 'openJiuwen Agent Solution 十二月 SIG 会议',
-    status: '待开始',
+    status: '已结束',
     platform: 'welink线上 + 线下',
     meetingId: '96779090（welink客户端接入需输会议密码：504935）',
     link: 'https://app.huawei.com/wmeeting/join/96779090/K6EK8natX6mJVgQd5Dz2cB7mEkp8NjfV9',
